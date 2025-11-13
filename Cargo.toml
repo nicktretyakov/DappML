@@ -1,0 +1,42 @@
+[package]
+name = "DappML"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+yew = { version = "0.21", features = ["csr"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde-wasm-bindgen = "0.6"
+wasm-bindgen = "0.2"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = ["console", "Window", "Document"] }
+gloo = "0.11"
+gloo-timers = { version = "0.3", features = ["futures"] }
+wasm-bindgen-futures = "0.4"
+futures = "0.3"
+hex = "0.4"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+alloy = { version = "0.3", features = ["providers", "signers", "contract", "sol-types", "rpc-types", "rpc-types-eth"], default-features = false }
+alloy-provider = { version = "0.3", default-features = false }
+alloy-transport-http = { version = "0.3", default-features = false }
+alloy-json-rpc = { version = "0.3", default-features = false }
+alloy-rpc-types = { version = "0.3", default-features = false }
+alloy-rpc-types-eth = { version = "0.3", default-features = false }
+reqwest = { version = "0.12", default-features = false, features = ["json"], optional = true }
+tower = "0.4"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+alloy = { version = "0.3", features = ["providers", "signers", "contract", "sol-types", "rpc-types", "rpc-types-eth"] }
+alloy-provider = "0.3"
+alloy-transport-http = "0.3"
+alloy-json-rpc = "0.3"
+alloy-rpc-types = "0.3"
+alloy-rpc-types-eth = "0.3"
+tower = "0.4"
+tokio = { version = "1", features = ["macros", "rt", "net"] }
+reqwest = { version = "0.12", features = ["json"] }
